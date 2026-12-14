@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<title>Урок 6. Улюблені фільми · Кодик</title>
+<link rel="stylesheet" href="lessons.css?v=1">
+</head>
+<body>
+<header class="top wrap">
+  <a class="brand" href="./"><span class="logo" aria-hidden="true">&lt;/&gt;</span> Кодик</a>
+  <a class="back" href="lessons.html">Усі уроки</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="tag">Урок 6 · 8 клас</p>
+    <h1>Улюблені фільми</h1>
+<p>Який фільм обрати для кіновечора? Кожен із 15 учнів позначив один або кілька варіантів. Порахуй голоси, знайди лідерів і побудуй діаграму за допомогою Turtle.</p>
+<a class="button" href="#survey">Почати урок ↓</a>
+</div>
+<section class="section" id="survey">
+<h2>1. Як прочитати анкету</h2>
+<p>Почнімо з двох анкет. У списку <code>answers</code> кожен елемент — ще один список. Індекси починаються з нуля, тому <code>answers[0]</code> дає всю першу анкету, а <code>answers[0][1]</code> — другий фільм у ній.</p>
+<div class="example"><div><h3>Код Python</h3><pre><code>answers = [
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>],
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Месники"</span>]
+]
+<span class="syntax-builtin">print</span>(answers[<span class="syntax-number">0</span>])
+<span class="syntax-builtin">print</span>(answers[<span class="syntax-number">0</span>][<span class="syntax-number">1</span>])
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Месники"</span> <span class="syntax-keyword">in</span> answers[<span class="syntax-number">0</span>])
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Месники"</span> <span class="syntax-keyword">in</span> answers[<span class="syntax-number">1</span>])</code></pre></div><div><h3>Результат</h3><pre class="output"><samp>['Бетмен', 'Супермен']
+Супермен
+False
+True</samp></pre></div></div>
+<p>Оператор <code>in</code> перевіряє, чи є назва в анкеті. «Месники» є лише у другій. Скільки голосів отримає «Бетмен»?</p>
+</section>
+<section class="section">
+<h2>2. Як працюють вкладені цикли</h2>
+<p>Візьмемо ті самі дві анкети. У списку <code>counts</code> кожному фільму відповідає лічильник із таким самим індексом. Наприклад, <code>counts[0]</code> зберігає кількість голосів за «Бетмена».</p>
+<pre><code>films_list = [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>, <span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Людина Павук"</span>, <span class="syntax-string">"Голодні ігри"</span>]
+answers = [[<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>], [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Месники"</span>]]
+counts = [<span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>]
+
+# Для кожного фільму перевіряємо всі анкети
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    <span class="syntax-keyword">for</span> answer <span class="syntax-keyword">in</span> answers:
+        <span class="syntax-keyword">if</span> films_list[i] <span class="syntax-keyword">in</span> answer:
+            counts[i] = counts[i] + <span class="syntax-number">1</span>
+<span class="syntax-builtin">print</span>(counts)</code></pre>
+<pre class="output"><samp>[2, 1, 1, 0, 0]</samp></pre>
+<p>Зовнішній цикл вибирає фільм. Внутрішній переглядає всі анкети для цього фільму. Коли <code>i = 0</code>, «Бетмен» є в обох анкетах, тому перший лічильник зростає від 0 до 1, а потім до 2. Навіть якщо назву в одній анкеті записати двічі, умова спрацює лише раз.</p>
+</section>
+<section class="section">
+<h2>3. Хто переміг у класі?</h2>
+<p>Після обробки всіх 15 анкет отримуємо <code>[7, 3, 9, 7, 3]</code>. Перший цикл запам’ятовує найбільше число в змінній <code>m</code>. Другий шукає кожен фільм із таким результатом. Це дає змогу показати всіх переможців у разі нічиєї.</p>
+<pre><code># Шукаємо найбільше число
+m = counts[<span class="syntax-number">0</span>]
+<span class="syntax-keyword">for</span> n <span class="syntax-keyword">in</span> counts:
+    <span class="syntax-keyword">if</span> n &gt; m:
+        m = n
+
+# Виводимо всіх лідерів
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Лідери голосування"</span>)
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    <span class="syntax-keyword">if</span> counts[i] == m:
+        <span class="syntax-builtin">print</span>(films_list[i], <span class="syntax-string">"-"</span>, m)</code></pre>
+<pre class="output"><samp>Лідери голосування
+Месники - 9</samp></pre>
+</section>
+<section class="section">
+<h2>4. Від таблиці до діаграми</h2>
+<p>У таблиці програма додає пробіли після назв, щоб числа стояли одне під одним. На діаграмі кількість голосів визначає довжину смуги. Ділимо 310 пікселів на найбільший результат, а потім множимо цей масштаб на кількість голосів за фільм.</p>
+<div role="img" aria-label="Бетмен 7, Супермен 3, Месники 9, Людина Павук 7, Голодні ігри 3"><div style="display:grid;grid-template-columns:8em 1fr 2em;align-items:center;gap:8px;margin:12px 0"><span>Бетмен</span><span style="height:16px;border-radius:9px;width:77.77777777777779%;background:#609fff"></span><strong>7</strong></div><div style="display:grid;grid-template-columns:8em 1fr 2em;align-items:center;gap:8px;margin:12px 0"><span>Супермен</span><span style="height:16px;border-radius:9px;width:33.33333333333333%;background:#609fff"></span><strong>3</strong></div><div style="display:grid;grid-template-columns:8em 1fr 2em;align-items:center;gap:8px;margin:12px 0"><span>Месники</span><span style="height:16px;border-radius:9px;width:100%;background:#37d6a4"></span><strong>9</strong></div><div style="display:grid;grid-template-columns:8em 1fr 2em;align-items:center;gap:8px;margin:12px 0"><span>Людина Павук</span><span style="height:16px;border-radius:9px;width:77.77777777777779%;background:#609fff"></span><strong>7</strong></div><div style="display:grid;grid-template-columns:8em 1fr 2em;align-items:center;gap:8px;margin:12px 0"><span>Голодні ігри</span><span style="height:16px;border-radius:9px;width:33.33333333333333%;background:#609fff"></span><strong>3</strong></div></div>
+<p>Команда <code>t.forward(length)</code> малює смугу. Потім <code>t.penup()</code> піднімає перо, щоб не з’єднати сусідні смуги, а <code>y = y - 65</code> задає висоту наступного рядка.</p>
+</section>
+<section class="section">
+<h2>5. Повна програма</h2>
+<p>Відкрий приклад у Кодику й натисни «Запустити». Порівняй таблицю в консолі та малюнок черепашки з результатами вище.</p>
+<a class="button" href="./?lesson6=films">Відкрити в Кодику ↗</a>
+<pre><code id="program-films"><span class="syntax-keyword">import</span> turtle <span class="syntax-keyword">as</span> t
+
+# Порядок фільмів і лічильників однаковий
+films_list = [
+    <span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>, <span class="syntax-string">"Месники"</span>,
+    <span class="syntax-string">"Людина Павук"</span>, <span class="syntax-string">"Голодні ігри"</span>
+]
+
+# Один рядок — вибір одного учня
+answers = [
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>],
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Месники"</span>],
+    [<span class="syntax-string">"Людина Павук"</span>],
+    [<span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Людина Павук"</span>],
+    [<span class="syntax-string">"Голодні ігри"</span>, <span class="syntax-string">"Бетмен"</span>],
+    [<span class="syntax-string">"Месники"</span>],
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Супермен"</span>],
+    [<span class="syntax-string">"Людина Павук"</span>, <span class="syntax-string">"Голодні ігри"</span>],
+    [<span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Бетмен"</span>],
+    [<span class="syntax-string">"Супермен"</span>, <span class="syntax-string">"Людина Павук"</span>],
+    [<span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Людина Павук"</span>],
+    [<span class="syntax-string">"Бетмен"</span>],
+    [<span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Голодні ігри"</span>],
+    [<span class="syntax-string">"Людина Павук"</span>, <span class="syntax-string">"Месники"</span>],
+    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Месники"</span>, <span class="syntax-string">"Людина Павук"</span>]
+]
+
+counts = [<span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>, <span class="syntax-number">0</span>]
+
+# Для кожного фільму перевіряємо всі анкети
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    <span class="syntax-keyword">for</span> answer <span class="syntax-keyword">in</span> answers:
+        <span class="syntax-keyword">if</span> films_list[i] <span class="syntax-keyword">in</span> answer:
+            counts[i] = counts[i] + <span class="syntax-number">1</span>
+
+# Доповнюємо назви пробілами для рівних стовпців
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Учасників:"</span>, <span class="syntax-builtin">len</span>(answers))
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Фільм          Голоси"</span>)
+total = <span class="syntax-number">0</span>
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    spaces = <span class="syntax-string">" "</span> * (<span class="syntax-number">15</span> - <span class="syntax-builtin">len</span>(films_list[i]))
+    <span class="syntax-builtin">print</span>(films_list[i] + spaces, counts[i])
+    total = total + counts[i]
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Усього голосів:"</span>, total)
+
+# Шукаємо найбільше число
+m = counts[<span class="syntax-number">0</span>]
+<span class="syntax-keyword">for</span> n <span class="syntax-keyword">in</span> counts:
+    <span class="syntax-keyword">if</span> n &gt; m:
+        m = n
+
+# Виводимо всіх лідерів
+<span class="syntax-builtin">print</span>(<span class="syntax-string">"Лідери голосування"</span>)
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    <span class="syntax-keyword">if</span> counts[i] == m:
+        <span class="syntax-builtin">print</span>(films_list[i], <span class="syntax-string">"-"</span>, m)
+
+# Малюємо діаграму
+t.speed(<span class="syntax-number">0</span>)
+t.hideturtle()
+t.penup()
+t.goto(<span class="syntax-number">0</span>, <span class="syntax-number">175</span>)
+t.write(<span class="syntax-string">"Улюблені фільми"</span>, align=<span class="syntax-string">"center"</span>,
+        font=(<span class="syntax-string">"Arial"</span>, <span class="syntax-number">22</span>, <span class="syntax-string">"bold"</span>))
+
+# Найдовша смуга займає <span class="syntax-number">310</span> пікселів
+scale = <span class="syntax-number">0</span>
+<span class="syntax-keyword">if</span> m &gt; <span class="syntax-number">0</span>:
+    scale = <span class="syntax-number">310</span> / m
+y = <span class="syntax-number">115</span>
+<span class="syntax-keyword">for</span> i <span class="syntax-keyword">in</span> <span class="syntax-builtin">range</span>(<span class="syntax-builtin">len</span>(films_list)):
+    # Назва фільму
+    t.goto(-<span class="syntax-number">300</span>, y - <span class="syntax-number">10</span>)
+    t.color(<span class="syntax-string">"black"</span>)
+    t.write(films_list[i], font=(<span class="syntax-string">"Arial"</span>, <span class="syntax-number">14</span>, <span class="syntax-string">"normal"</span>))
+
+    # Виділяємо лідерів зеленим кольором
+    t.color(<span class="syntax-string">"#3577D4"</span>)
+    <span class="syntax-keyword">if</span> counts[i] == m:
+        t.color(<span class="syntax-string">"#078463"</span>)
+
+    # Малюємо смугу лише за наявності голосів
+    length = counts[i] * scale
+    t.goto(-<span class="syntax-number">105</span>, y)
+    t.pensize(<span class="syntax-number">26</span>)
+    <span class="syntax-keyword">if</span> counts[i] &gt; <span class="syntax-number">0</span>:
+        t.pendown()
+        t.forward(length)
+        t.penup()
+
+    # Підписуємо результат і переходимо нижче
+    t.goto(-<span class="syntax-number">105</span> + length + <span class="syntax-number">22</span>, y - <span class="syntax-number">10</span>)
+    t.color(<span class="syntax-string">"black"</span>)
+    t.write(counts[i], font=(<span class="syntax-string">"Arial"</span>, <span class="syntax-number">15</span>, <span class="syntax-string">"bold"</span>))
+    y = y - <span class="syntax-number">65</span>
+
+t.done()</code></pre>
+</section>
+<section class="section task">
+<h2>Самостійна робота</h2>
+<p>Додай до кінця списку <code>answers</code> дві анкети. Перед запуском спрогнозуй, які смуги стануть зеленими.</p>
+<pre><code>    [<span class="syntax-string">"Бетмен"</span>, <span class="syntax-string">"Супермен"</span>],
+    [<span class="syntax-string">"Бетмен"</span>]</code></pre>
+<p>Не забудь поставити кому після попередньої анкети. Запусти програму й перевір кількість учасників, голосів і лідерів.</p>
+<details><summary>Перевір результат</summary><p>17 учнів дали 32 голоси. «Бетмен» і «Месники» набрали по 9 голосів. Обидві смуги зелені й однакової довжини.</p></details>
+</section>
+<section class="section task"><h2>Перевір себе</h2>
+<ul><li>Чому в початковому опитуванні 15 учасників і 29 голосів?</li><li>Чим відрізняються <code>answers[1]</code> і <code>answers[1][0]</code>?</li><li>Що зміниться, якщо перенести створення списку лічильників усередину зовнішнього циклу?</li></ul>
+</section>
+</main>
+<footer class="wrap"><a href="python-5.html">← Урок 5 · Результати спроб у грі</a> · <a href="lessons.html">Усі уроки</a></footer>
+</body>
+</html>
